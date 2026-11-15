@@ -64,9 +64,9 @@ curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh
 
 ```
 git clone https://github.com/maxsteeel/nomount/ --depth=1
-mkdir ~/mt6878/fs/nomount
-cp ~/nomount/kernel/src/* ~/mt6878/fs/nomount
-cd ~/mt6878/
+mkdir ~/kernel/fs/nomount
+cp ~/nomount/kernel/src/* ~/kernel/fs/nomount
+cd ~/kernel/
 bash ~/nomount/kernel/setup.sh 
 ```
 
