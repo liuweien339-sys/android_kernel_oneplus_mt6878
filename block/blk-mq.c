@@ -32,6 +32,8 @@
 
 #include <trace/events/block.h>
 
+#include <trace/hooks/blk.h>
+
 #include <linux/blk-mq.h>
 #include <linux/t10-pi.h>
 #include "blk.h"
@@ -1585,14 +1587,28 @@ void blk_mq_add_to_requeue_list(struct request *rq, bool at_head,
 }
 
 void blk_mq_kick_requeue_list(struct request_queue *q)
-{
+{       
+       
+       bool skip = false;
+
+	   trace_android_vh_blk_mq_kick_requeue_list(q, 0, &skip);
+	   if (skip)
+	         return;
+		
 	kblockd_mod_delayed_work_on(WORK_CPU_UNBOUND, &q->requeue_work, 0);
 }
 EXPORT_SYMBOL(blk_mq_kick_requeue_list);
 
 void blk_mq_delay_kick_requeue_list(struct request_queue *q,
 				    unsigned long msecs)
-{
+{       
+       bool skip = false;
+
+       trace_android_vh_blk_mq_kick_requeue_list(q,
+                       msecs_to_jiffies(msecs), &skip);
+       if (skip)
+		      return;
+
 	kblockd_mod_delayed_work_on(WORK_CPU_UNBOUND, &q->requeue_work,
 				    msecs_to_jiffies(msecs));
 }
@@ -2385,6 +2401,8 @@ static inline bool need_high_pri_worker(struct request_queue *q)
 static void __blk_mq_delay_run_hw_queue(struct blk_mq_hw_ctx *hctx, bool async,
 					unsigned long msecs)
 {
+      bool skip = false;
+      
 #ifdef CONFIG_BLK_MQ_USE_LOCAL_THREAD
 	struct hctx_sched_entry *entry;
 	int cpu;
@@ -2397,7 +2415,13 @@ static void __blk_mq_delay_run_hw_queue(struct blk_mq_hw_ctx *hctx, bool async,
 			__blk_mq_run_hw_queue(hctx);
 			return;
 		}
-	}
+	｝
+	
+    trace_android_vh_blk_mq_delay_run_hw_queue(blk_mq_hctx_next_cpu(hctx),
+			        hctx, msecs_to_jiffies(msecs), &skip);
+	if (skip)
+		  return;
+		  
 #ifdef CONFIG_BLK_MQ_USE_LOCAL_THREAD
 	if (hctx->android_kabi_reserved1 && need_high_pri_worker(hctx->queue)) {
 		need_rt_shed++;
