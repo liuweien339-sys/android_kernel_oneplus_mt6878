@@ -6,11 +6,11 @@ Installation steps:
 
 2. Flash this AK3 via KernelFlasher or Recovery
 
-3. Waiting for phone`s boot
+3. Waiting for phone's boot
 
 -------
 
-kernel version 6.1.157 OnePlus kernel base this kernel for ColorOS16(released kernel will test on real phone)
+kernel version 6.1.157 you can boot at ColorOS16 Turbo6X Devices(released kernel will test on real phone)
 
 -------
 Kernel Integrated:
@@ -20,9 +20,9 @@ DroidSpaces BakaSU-SuSFS NoMount BaseBandGuard
 -------
 Kernel Build Steps(Example):
 
-Host Ubuntu24.04
+Host Ubuntu24.04-Ubuntu26.04
 
-WARN: You also can goto WeienKernel-Builder and fork and running workflow for t6xmain
+Tips: You also can goto WeienKernel-Builder and fork and running workflow for t6xmain
 
 1.Clone Kernel source
 ```
